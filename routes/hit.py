@@ -1,14 +1,14 @@
 from flask import Blueprint, render_template, request, redirect, url_for
 from models import Order, User
 
-# Blueprintの作成（元のまま）
+# Blueprint名・URLはそのまま
 order_bp = Blueprint('order', __name__, url_prefix='/orders')
 
 
 @order_bp.route('/')
 def list():
     orders = Order.select()
-    return render_template('order_list.html', title='記録一覧', items=orders)
+    return render_template('hit_list.html', title='記録一覧', items=orders)
 
 
 @order_bp.route('/add', methods=['GET', 'POST'])
@@ -20,7 +20,7 @@ def add():
         return redirect(url_for('order.list'))
     
     users = User.select()
-    return render_template('order_add.html', users=users)
+    return render_template('hit_add.html', users=users)
 
 
 @order_bp.route('/edit/<int:order_id>', methods=['GET', 'POST'])
@@ -36,4 +36,4 @@ def edit(order_id):
         return redirect(url_for('order.list'))
 
     users = User.select()
-    return render_template('order_edit.html', order=order, users=users)
+    return render_template('hit_edit.html', order=order, users=users)
